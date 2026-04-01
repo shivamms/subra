@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #04080f;
+  color: #e8f0ff;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: #04080f; }
+::-webkit-scrollbar-thumb { background: rgba(0, 212, 255, 0.25); border-radius: 2px; }
+
+/* Selection color */
+::selection { background: rgba(0, 212, 255, 0.25); color: #fff; }
+
+/* Gradient text utility */
+.gradient-text {
+  background: linear-gradient(90deg, #00d4ff, #a78bfa, #00d4ff);
+  background-size: 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Glow border utility */
+.glow-border {
+  border: 1px solid rgba(0, 212, 255, 0.15);
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.04), inset 0 0 30px rgba(0, 212, 255, 0.02);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.glow-border:hover {
+  border-color: rgba(0, 212, 255, 0.35);
+  box-shadow: 0 0 40px rgba(0, 212, 255, 0.08), inset 0 0 30px rgba(0, 212, 255, 0.04);
+}
+
+/* Terminal cursor blink */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+.cursor { animation: blink 1s step-end infinite; }
+
+/* Section fade-in via Framer Motion — base state */
+.section-hidden { opacity: 0; transform: translateY(32px); }
